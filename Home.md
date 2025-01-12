@@ -40,6 +40,12 @@ En resumen, esta práctica no solo proporciona una comprensión práctica de la 
 
 # Desarrollo
 
+### Paso 1: Creamos el archivo del script
+* Ya dentro de nuestra distribución de Ubuntu, abrimos el terminal y creamos un nuevo archivo _sh_. Una vez creado el archivo, entramos para editarlo ya sea con  
+
+
+
+
 
 ***
 
