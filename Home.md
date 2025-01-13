@@ -294,10 +294,21 @@ done
 ## Paso 3: Gestión de _logs_
 
 ### 1. Verificamos que el archivo `logs_01SO01-2025.csv` esté en **MobaXterm**:
-Abrir MobaXterm y conectarse a al servidor.
+* Abrimos MobaXterm y nos conectamos al servidor.
+* Navegamos hasta el directorio donde debería estar el archivo `logs_01SO01-2025.csv`.
 
-![Imagen 1](https://keep.google.com/u/0/media/v2/1qQqSoUpmzndQN5nVOnDcick3hm7GoBQuFuomcrjFYfXQwr6bqnSW5GXuZGwIohI/1aD4Wg-0ETzXg0azGfxalT0ejv6n2cEIogcevxO85XUf8Tq9haNs0qHBcYLVZ1lE?accept=image%2Fgif%2Cimage%2Fjpeg%2Cimage%2Fjpg%2Cimage%2Fpng%2Caudio%2Faac&sz=1112)
+![capture_1](https://github.com/jimalvarez/Practica3_01SO01/blob/main/unnamed.png?raw=true)
 
+### 2. Creación de un script de búsqueda de usuarios y eventos
+* Se creó un archivo de script llamado "busqueda_USUARIO.sh" utilizando el editor `nano`. Este _script_ nos permite buscar información de eventos y horarios asociados a un usuario ingresado.
+
+![capture_2](https://github.com/jimalvarez/Practica3_01SO01/blob/main/unnamed%20(2).png?raw=true)
+![capture_3](https://github.com/jimalvarez/Practica3_01SO01/blob/main/unnamed%20(1).png?raw=true)
+
+* Comandos para crear el archivo:
+```bash
+
+```
 
 # Conclusiones
 
