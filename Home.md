@@ -64,8 +64,8 @@ Una vez dentro del archivo empezamos con la primera línea de inicio.
 #!/bin/bash
 ```
 
-2. Sección para listar los usuarios:
-En sección primera, pedimos al script que liste los usuarios que se encuentran dentro del sistema usando `cut` para extraer el primer campo del archivo:  `/etc/passwd`:
+2. **Sección para listar los usuarios**:\
+En esta primera sección, usamos la función `listar_usuarios` el cual imprime un encabezado que indica que se mostrarán los usuarios existentes en el sistema. Luego, utilizamos el comando `cut` para extraer y mostrar el primer campo (nombre de usuario) del archivo `/etc/passwd`, que contiene información sobre todos los usuarios del sistema.
 ```bash
 listar_usuarios() {
 	echo "Usuarios existentes en el sistema de Ubuntu:"
@@ -74,7 +74,7 @@ listar_usuarios() {
 ```
 
 3. Sección para listar los grupos:
-En esta siguiente sección, listamos los grupos existentes en el sistema de CentOS de manera similiar que el anterior pero desde el archivo `etc/group`:
+En esta siguiente sección, hacemos uso de la función `listar_grupos`, que imprime un encabezado que indica que se mostrarán los grupos existentes en el sistema. Al igual que en la función anterior, utilizamos la herramienta `cut` para extraer y mostrar el primer campo (nombre del grupo) del archivo `/etc/group`, que contiene información sobre todos los grupos del sistema:
 ```bash
 listar_grupos() {
 	echo "Grupos existentes en el sistema de Ubuntu:"
@@ -83,7 +83,7 @@ listar_grupos() {
 ```
 
 4. Sección para listar los terminales existentes
-Mostramos las terminales disponibles utilizando `who` y `awk` para extraer el primer, segundo y tercer campo.
+En esta opción, usamos la función `listar_terminales` el cual muestra un encabezado que indica que se mostrarán las terminales disponibles en el sistema. Aquí utilizamos el comando `who -T` para listar los usuarios conectados y sus terminales. Luego, `awk` se usa para extraer los primeros tres campos (nombre de usuario, terminal y tiempo de conexión), y `sort` y `uniq` se utilizan para ordenar y eliminar duplicados, mostrando así una lista única de terminales.
 ```bash
 listar_terminales() {
 	echo "Terminales disponibles en el sistema:"
@@ -92,7 +92,7 @@ listar_terminales() {
 ```
 
 5. Sección para mostrar los grupos de un usuario
-Aquí en esta sección pedimos el nombre de un usuario de tal manera que nos muestre los grupos a los que pertenece usando el comando `groups`:
+La función `grupos_de_usuario` solicita al usuario que ingrese un nombre de usuario. Luego, verifica si el usuario existe utilizando `id`. Si el usuario existe, ordanamos al script que imprima los grupos a los que pertenece utilizando el comando `groups`. Si el usuario no existe, se muestra un mensaje de error.:
 ```bash
 grupos_de_usuario() {
 	read -p "Ingrese el nombre del usuario: "  usuario
@@ -104,7 +104,42 @@ grupos_de_usuario() {
 	fi
 }
 ```
+
 6. Sección para mostrar los usuarios de un grupo
+Pedimos al script a través de la función usuarios_de_grupo solicita al usuario que ingrese el nombre de un grupo. Luego, verifica si el grupo existe utilizando getent group. Si el grupo existe, imprime los usuarios que pertenecen a ese grupo, extrayendo el cuarto campo de la entrada del grupo (que contiene los nombres de los usuarios) con cut. Si el grupo no existe, muestra un mensaje de error. que muestre los usarios de un grupo, de tal manera que cuando ingeresemos el nombre de cualquier grupo existente en el sistema, este pueda enlistar todos los usuarios que pertenezcan a este grupo.
+```bash
+usuarios_de_grupo() {
+	read -p "Ingrese el nombre del grupo: " grupo
+	if getent group "$grupo" &>/dev/null; then
+		echo "Usuarios del grupo $grupo:"
+		getent group "$grupo" | cut -d: -f4
+	else
+		echo "Error: El grupo '$grupo' no existe."
+	fi
+}
+```
+
+7. Sección para mostrar la información de un usuario
+En esta última opción para el menú, creamos la función `info_usuario`, que nos permita ingresar un nombre de usuario y, si este existe en el sistema, muestra información relevante sobre él, incluyendo los grupos a los que pertenece, la terminal en la que está conectado, su UID y la información de su contraseña.  con `id` 
+```bash
+# Sección para monstrar la información de un usuario
+info_usuario() {
+	read -p "Ingrese el nombre del usuario: " usuario
+	if id "$usuario" &>/dev/null; then
+		echo "Información del usuario $usuario:"
+		echo "Grupos: $(groups "$usuario"):"
+		echo "Terminal: $(who | grep "$usuario" | awk '{print $2}')"
+		echo "Permisos: $(getent passwd "$usuario" | cut -d: -f3)"
+		echo "Contraseña: $(getent shadow "$usuario"  | cut -d: -f2)"
+	else
+		echo "Error: El usuario '$usuario' no existe."
+	fi
+}
+```
+Si el usuario no existe, se muestra un mensaje de error. Esta función es útil para la administración de sistemas, ya que proporciona una forma rápida de obtener información sobre los usuarios del sistema.
+
+
+
 
 
 ***
