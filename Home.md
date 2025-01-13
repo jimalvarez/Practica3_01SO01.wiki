@@ -289,6 +289,23 @@ while true; do
 done
 ```
 
+### 10. Ejecución del script como programa y prueba de funcionalidad
+
+* Con el comando `./alvarez.sh` ejecutamos el archivo como programa:
+
+![capture_15](https://github.com/jimalvarez/Practica3_01SO01/blob/main/unnamed%20(15).png?raw=true)
+
+* Elegimos la opción 3 `Terminales disponibles en el sistema`:
+
+![capture_16](https://github.com/jimalvarez/Practica3_01SO01/blob/main/unnamed%20(16).png?raw=true)
+
+* Como último paso de verificación de funcionalidad, probamos con la opción 5, `Mostrar información de un usuario`:
+
+![capture_17](https://github.com/jimalvarez/Practica3_01SO01/blob/main/unnamed%20(17).png?raw=true)
+
+> [!NOTE]
+> Notemos que el usuario arroja la información de la contraseña del usuario de manera criptográfica por medidas de seguridad.
+
 ***
 
 ## Paso 3: Gestión de _logs_
@@ -307,8 +324,134 @@ done
 
 * Comandos para crear el archivo:
 ```bash
-
+nano busqueda_USUARIO.sh
 ```
+![capture_3](https://github.com/jimalvarez/Practica3_01SO01/blob/main/unnamed%20(3).png?raw=true)
+
+```bash
+#!/bin/bash
+
+while true; do
+  echo "Seleccione una de las opciones:"
+  echo "1. Buscar Usuario"
+  echo "2. Salir"
+  read -p "Opción: " option
+
+  case $option in
+    1)
+      read -p "Ingrese el nombre completo del usuario: " user
+      echo "Buscando usuario: $user"  # Agregar esta línea para depuración
+      if grep -i "$user" logs_01SO01-2025.csv; then  # Cambiar el nombre del archivo aquí
+        echo "Mostrando eventos y horas para el usuario: $user"
+        awk -F ',' -v user="$user" '$2 ~ user {OFS=" - "; gsub(/"/, "", $2); print $6 " ; " $1}' logs_01SO01-2025.CSV | sort | uniq
+      else
+        echo "Error: El usuario $user no existe en el registro."
+      fi
+      ;;
+    2)
+      echo "Finalizando todo..."
+      break
+      ;;
+    *)
+      echo "Opción no válida. Intente de nuevo."
+      ;;
+  esac
+done
+```
+Este script es útil para la administración de logs, permitiendo a los usuarios buscar y visualizar información relevante de manera eficiente.
+
+* Luego, a este archivo .sh se le otorgó **permisos de ejecución** para que el script pueda ejecutarse como un programa sin ningun problema. 
+
+![capture_4](https://github.com/jimalvarez/Practica3_01SO01/blob/main/unnamed%20(4).png?raw=true)
+
+**Comando usado**:\
+```bash
+chmod +x busqueda_USUARIO.sh
+```
+
+* Se ejecuta luego el script usando el siguiente comando para verificar que estuviera funcionando correctamente:
+```bash
+./busqueda_USUARIO.sh
+```
+
+![capture_5](https://github.com/jimalvarez/Practica3_01SO01/blob/main/unnamed%20(5).png?raw=true)
+
+Luego de la ejecución, se puede visualizar las opciones y en este caso seleccionamos la **opción 1** para buscar un usuario y se ingresó el nombre de un usuario.
+
+### 3. Filtrado de información en el archivo .cvs principal\
+
+* Se utilizó el comando `awk` para extraer información específica sobre el nombre de usuario, el <sup>evento</sup> realizado y la <sup>dirección IP</sup>. Los resultados fueron organizados y guardados en un archivo _.csv_ que contiene los datos deseados:
+
+![capture_6](https://github.com/jimalvarez/Practica3_01SO01/blob/main/unnamed%20(6).png?raw=true)
+
+```bash
+awk -F ',' '{print $2, $6, $9}' ~/logs_2025.csv | sort | uniq | sed 's/"//g'
+```
+
+> **`awk -F ','`**: Define el delimitador de campo como coma.\
+> **`{print , , }`**: Imprime los campos 2 (nombre de usuario), 6 (nombre del evento), y 9 (dirección IP).\
+> **`sort | uniq`**: Ordena y elimina entradas duplicadas.\
+> **`sed 's/"//g'`**: Elimina las comillas dobles de los resultados.
+
+Este comando filtra y organiza los datos del archivo _logs_2025.csv_.
+
+
+### 4. Creación de archivos cvs específicos para usuarios
+
+* Se utilizó el comando `awk` para generar archivos _cvs_ específicos para los usuarios _JIMMY ANTONIO ALVAREZ MOLINA_ y `YADIRA NATALY MERCHAN CEDILLO`. La información de eventos y tiempos (fechas y horas) se extrajo y se guardó en archivos individuales para cada usuario.
+
+Comando para `JIMMY ANTONIO ALVAREZ MOLINA`:
+```bash
+awk -F ',' '$2 ~ / JIMMY ANTONIO ALVAREZ MOLINA / {gsub(/"/, ""); print $6 " ; "$1}' logs_2025.csv > JIMMY ANTONIO ALVAREZ MOLINA _10_01_2025.csv
+```
+
+![capture_7](https://github.com/jimalvarez/Practica3_01SO01/blob/main/unnamed%20(7).png?raw=true)
+
+Comando para `YADIRA NATALY MERCHAN CEDILLO`:
+```bash
+awk -F ',' '$2 ~ / YADIRA NATALY MERCHAN CEDILLO / {gsub(/"/, ""); print $6 " ; "$1}' logs_2025.csv > YADIRA NATALY MERCHAN CEDILLO _10_01_2025.csv
+```
+![capture_8](https://github.com/jimalvarez/Practica3_01SO01/blob/main/unnamed%20(8).png?raw=true)
+
+> `awk -F ','`: Define el delimitador de campo como coma.\
+> ` ~ / JIMMY ANTONIO ALVAREZ MOLINA /`: Filtra las líneas que contienen el nombre de usuario específico.\
+> `{gsub(/"/, ""); print  " ; "}`: Elimina las comillas dobles y luego imprime el nombre del evento y la fecha y hora.\
+> _Los resultados se guardan en archivos CSV correspondientes a cada usuario_.
+
+![capture_9](https://github.com/jimalvarez/Practica3_01SO01/blob/main/unnamed%20(9).png?raw=true)
+
+### 4. Verificación de archivos generados
+
+* Se verificaron los archivos generados usando el editor de texto `nano` para confirmar que la información fue extraída correctamente:
+
+**Comando**:\
+```bash
+nano YADIRA NATALY MERCHAN CEDILLO _10_01_2025.csv
+```
+
+![capture_10](https://github.com/jimalvarez/Practica3_01SO01/blob/main/unnamed%20(10).png?raw=true)
+
+**Comando para verificar en `nano` para el otro archivo**:
+```bash
+nano JIMMY ANTONIO ALVAREZ MOLINA _10_01_2025.csv
+```
+![capture_11](https://github.com/jimalvarez/Practica3_01SO01/blob/main/unnamed%20(11).png?raw=true)
+
+* **Se transfirieron** los archivos _csv_ a Windows usando **MobaXterm** para abrirlos con excel y confirmar la correcta extracción y formato de los datos:
+
+![capture_12](https://github.com/jimalvarez/Practica3_01SO01/blob/main/unnamed%20(12).png?raw=true)\
+
+![capture_13](https://github.com/jimalvarez/Practica3_01SO01/blob/main/unnamed%20(13).png?raw=true)
+
+
+### 5. Verificación en excel
+
+* Los archivos generados fueron transferidos a la máquina con Windows usando MobaXterm.\
+* Una vez en Windows, los archivos fueron abiertos con Excel para asegurarse de que los datos fueran legibles y organizados correctamente.
+
+![capture_14](https://github.com/jimalvarez/Practica3_01SO01/blob/main/unnamed%20(14).png?raw=true)
+
+***
 
 # Conclusiones
 
@@ -327,9 +470,3 @@ La práctica realizada permitió adquirir habilidades en la administración de u
 * GNU Operating System. (n.d.). awk - A Pattern Scanning and Processing Language. Retrieved from https://www.gnu.org/software/gawk/manual/gawk.html
 * OpenSSH. (n.d.). SSH Secure Shell. Retrieved from https://www.openssh.com/
 * Ubuntu Documentation. (n.d.). User Management. Retrieved from https://help.ubuntu.com/community/UserManagement
-
-
-
-
-
-
