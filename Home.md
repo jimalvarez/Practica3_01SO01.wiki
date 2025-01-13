@@ -289,10 +289,14 @@ while true; do
 done
 ```
 
-
-
-
 ***
+
+## Paso 3: Gestión de _logs_
+
+### 1. Verificamos que el archivo `logs_01SO01-2025.csv` esté en **MobaXterm**:
+Abrir MobaXterm y conectarse a al servidor.
+
+
 
 # Conclusiones
 
