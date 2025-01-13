@@ -41,17 +41,77 @@ En resumen, esta práctica no solo proporciona una comprensión práctica de la 
 # Desarrollo
 
 ### Paso 1: Creamos el archivo del script
-* Ya dentro de nuestra distribución de Ubuntu, abrimos el terminal y creamos un nuevo archivo _sh_. Una vez creado el archivo, entramos para editarlo ya sea con  
+* Ya dentro de nuestra distribución de Ubuntu, abrimos el terminal y creamos un nuevo archivo _sh_:
+
+```bash
+sudo touch alvarez.sh
+```
 
 
 
+Una vez creado el archivo, entramos para editarlo ya sea con `nano` o con `vim`. En nuestro caso usamos `vim` para tener una gestión de los códigos y los comandos más detallada y profesional.
+
+```bash
+sudo vim alvarez.sh
+```
+
+### Paso 2: Escribimos el script en el archivo _sh_
+Una vez dentro del archivo empezamos con la primera línea de inicio.
+
+1. En la primera línea, indicamos que el script debe ejecutarse con el interpréte de **bash**:
+
+```bash
+#!/bin/bash
+```
+
+2. Sección para listar los usuarios:
+En sección primera, pedimos al script que liste los usuarios que se encuentran dentro del sistema usando `cut` para extraer el primer campo del archivo:  `/etc/passwd`:
+```bash
+listar_usuarios() {
+	echo "Usuarios existentes en el sistema de Ubuntu:"
+	cut -d: -f1 /etc/passwd
+}
+```
+
+3. Sección para listar los grupos:
+En esta siguiente sección, listamos los grupos existentes en el sistema de CentOS de manera similiar que el anterior pero desde el archivo `etc/group`:
+```bash
+listar_grupos() {
+	echo "Grupos existentes en el sistema de Ubuntu:"
+	cut -d: -f1 /etc/group
+}
+```
+
+4. Sección para listar los terminales existentes
+Mostramos las terminales disponibles utilizando `who` y `awk` para extraer el primer, segundo y tercer campo.
+```bash
+listar_terminales() {
+	echo "Terminales disponibles en el sistema:"
+	who -T | awk '{print $1, $2, $3}' | sort | uniq
+}
+```
+
+5. Sección para mostrar los grupos de un usuario
+Aquí en esta sección pedimos el nombre de un usuario de tal manera que nos muestre los grupos a los que pertenece usando el comando `groups`:
+```bash
+grupos_de_usuario() {
+	read -p "Ingrese el nombre del usuario: "  usuario
+	if id "$usuario" &>/dev/null; then
+		echo "Grupos a los que pertenece el usuario $usuario:"
+		groups "$usuario"
+	else
+		echo "Error: el usuario '$usuario' no existe."
+	fi
+}
+```
+6. Sección para mostrar los usuarios de un grupo
 
 
 ***
 
 # Conclusiones
 
-La práctica realizada permitió adquirir habilidades en la administración de usuarios y grupos en un sistema Linux. El desarrollo del script en Bash demostró ser una herramienta efectiva para gestionar información de manera eficiente. Además, la transferencia de archivos y el filtrado de datos utilizando awk proporcionaron una comprensión más profunda de cómo manipular datos en archivos de texto. La generación de un archivo CSV compatible con Excel facilitó la visualización de la información, lo que es crucial para la toma de decisiones informadas en la administración de sistemas.
+La práctica realizada permitió adquirir habilidades en la administración de usuarios y grupos en un sistema Linux. El desarrollo del script en Bash demostró ser una herramienta efectiva para gestionar información de manera eficiente. Además, la transferencia de archivos y el filtrado de datos tilizando awk proporcionaron una comprensión más profunda de cómo manipular datos en archivos de texto. La generación de un archivo CSV compatible con Excel facilitó la visualización de la información, lo que es crucial para la toma de decisiones informadas en la administración de sistemas.
 
 # Recomendaciones
 
