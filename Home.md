@@ -296,6 +296,8 @@ done
 ### 1. Verificamos que el archivo `logs_01SO01-2025.csv` esté en **MobaXterm**:
 Abrir MobaXterm y conectarse a al servidor.
 
+![Imagen 1](C:\Users\USUARIO\Downloads\unnamed.png)
+
 
 
 # Conclusiones
