@@ -74,7 +74,7 @@ listar_usuarios() {
 }
 ```
 
-### **3. Sección para listar los grupos:**\
+### **3. Sección para listar los grupos:**
 En esta siguiente sección, hacemos uso de la función `listar_grupos`, que imprime un encabezado que indica que se mostrarán los grupos existentes en el sistema. Al igual que en la función anterior, utilizamos la herramienta `cut` para extraer y mostrar el primer campo (nombre del grupo) del archivo `/etc/group`, que contiene información sobre todos los grupos del sistema:
 ```bash
 listar_grupos() {
@@ -92,7 +92,7 @@ listar_terminales() {
 }
 ```
 
-### 5. Sección para mostrar los grupos de un usuario:**
+### **5. Sección para mostrar los grupos de un usuario**:
 La función `grupos_de_usuario` solicita al usuario que ingrese un nombre de usuario. Luego, verifica si el usuario existe utilizando `id`. Si el usuario existe, ordanamos al script que imprima los grupos a los que pertenece utilizando el comando `groups`. Si el usuario no existe, se muestra un mensaje de error.:
 ```bash
 grupos_de_usuario() {
